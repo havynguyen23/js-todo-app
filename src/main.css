@@ -1,0 +1,10 @@
+@import './reset.css';
+@import './global.css';
+@import './header.css';
+
+.app {
+  width: 100%;
+  max-width: 560px;
+  position: relative;
+  z-index: 1;
+}
