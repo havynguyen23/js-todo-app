@@ -3,6 +3,7 @@
 @import './header.css';
 @import './input-area.css';
 @import './filters.css';
+@import './stats.css';
 
 .app {
   width: 100%;
