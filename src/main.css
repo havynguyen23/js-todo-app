@@ -4,6 +4,10 @@
 @import './input-area.css';
 @import './filters.css';
 @import './stats.css';
+@import './checkbox.css';
+@import './btn-icon.css';
+@import './empty-state.css';
+@import './todo-list.css';
 
 .app {
   width: 100%;
