@@ -1,6 +1,7 @@
 @import './reset.css';
 @import './global.css';
 @import './header.css';
+@import './input-area.css';
 
 .app {
   width: 100%;

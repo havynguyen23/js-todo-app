@@ -1,0 +1,65 @@
+/* Input area */
+.input-area {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.input-area input {
+  flex: 1;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 1rem;
+  background: var(--surface);
+  color: var(--text);
+  backdrop-filter: blur(10px);
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+  outline: none;
+}
+
+.input-area input:focus {
+  border-color: rgba(124, 58, 237, 0.5);
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.15);
+}
+
+.input-area input::placeholder {
+  color: #4a5568;
+}
+
+.btn-add {
+  padding: 14px 24px;
+  background: linear-gradient(135deg, var(--accent), #9333ea);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+  white-space: nowrap;
+  box-shadow: 0 0 30px var(--glow);
+}
+
+.btn-add:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 50px var(--glow);
+}
+
+.btn-add:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 480px) {
+  .input-area {
+    flex-direction: column;
+  }
+
+  .btn-add {
+    width: 100%;
+  }
+}
