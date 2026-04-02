@@ -1,0 +1,43 @@
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.filter-btn {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all var(--transition);
+}
+
+.filter-btn:hover {
+  border-color: rgba(124, 58, 237, 0.4);
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, var(--accent), #9333ea);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 25px var(--glow);
+}
+
+@media (max-width: 480px) {
+  .filters {
+    gap: 6px;
+  }
+
+  .filter-btn {
+    padding: 8px;
+    font-size: 0.8rem;
+  }
+}
