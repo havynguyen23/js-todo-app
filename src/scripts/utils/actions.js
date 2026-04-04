@@ -12,60 +12,60 @@ export const getFilteredTodos = (todos, currentFilter) => {
   }
 };
 
-export const addTodo = (ctx) => {
-  const text = ctx.todoInput.value.trim();
+export const addTodo = (todoStore) => {
+  const text = todoStore.todoInput.value.trim();
   if (!text) return;
 
-  ctx.todos.unshift({
+  todoStore.todos.unshift({
     id: generateId(),
     text,
     completed: false,
     createdAt: Date.now(),
   });
 
-  ctx.todoInput.value = '';
-  ctx.saveTodos(ctx.todos);
-  ctx.renderTodo();
-  ctx.todoInput.focus();
+  todoStore.todoInput.value = '';
+  todoStore.saveTodos(todoStore.todos);
+  todoStore.renderTodo();
+  todoStore.todoInput.focus();
 };
 
-export const toggleTodo = (ctx, id) => {
-  const todo = ctx.todos.find((t) => t.id === id);
+export const toggleTodo = (todoStore, id) => {
+  const todo = todoStore.todos.find((t) => t.id === id);
   if (todo) {
     todo.completed = !todo.completed;
-    ctx.saveTodos(ctx.todos);
-    ctx.renderTodo();
+    todoStore.saveTodos(todoStore.todos);
+    todoStore.renderTodo();
   }
 };
 
-export const removeTodo = (ctx, id) => {
+export const removeTodo = (todoStore, id) => {
   const el = document.querySelector(`[data-id="${id}"]`);
   if (el) {
     el.classList.add('removing');
     el.addEventListener('animationend', () => {
-      ctx.todos = ctx.todos.filter((t) => t.id !== id);
-      ctx.saveTodos(ctx.todos);
-      ctx.renderTodo();
+      todoStore.todos = todoStore.todos.filter((t) => t.id !== id);
+      todoStore.saveTodos(todoStore.todos);
+      todoStore.renderTodo();
     });
   }
 };
 
-export const startEdit = (ctx, id) => ctx.renderTodo(id);
+export const startEdit = (todoStore, id) => todoStore.renderTodo(id);
 
-export const saveEdit = (ctx, id, newText) => {
+export const saveEdit = (todoStore, id, newText) => {
   const text = newText.trim();
   if (!text) return;
 
-  const todo = ctx.todos.find((t) => t.id === id);
+  const todo = todoStore.todos.find((t) => t.id === id);
   if (todo) {
     todo.text = text;
-    ctx.saveTodos(ctx.todos);
+    todoStore.saveTodos(todoStore.todos);
   }
-  ctx.renderTodo();
+  todoStore.renderTodo();
 };
 
-export const clearCompleted = (ctx) => {
-  ctx.todos = ctx.todos.filter((t) => !t.completed);
-  ctx.saveTodos(ctx.todos);
-  ctx.renderTodo();
+export const clearCompleted = (todoStore) => {
+  todoStore.todos = todoStore.todos.filter((t) => !t.completed);
+  todoStore.saveTodos(todoStore.todos);
+  todoStore.renderTodo();
 };
