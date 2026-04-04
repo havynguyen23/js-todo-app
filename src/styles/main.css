@@ -15,3 +15,18 @@
   position: relative;
   z-index: 1;
 }
+
+.github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  transition: color var(--transition);
+}
+
+.github-link:hover {
+  color: var(--text);
+}
