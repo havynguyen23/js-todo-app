@@ -4,8 +4,8 @@ import '../styles/main.css';
 // Utils
 import { getElementById, querySelectorAll } from './utils/dom';
 import { generateId } from './utils/data';
-import { saveTodos } from './utils/storage';
-import { render as _render } from './utils/render';
+import { loadTodos, saveTodos } from './utils/storage';
+import { render } from './utils/render';
 
 document.addEventListener('DOMContentLoaded', () => {
   const todoInput = getElementById('todoInput');
@@ -18,8 +18,14 @@ document.addEventListener('DOMContentLoaded', () => {
   let todos = [];
   let currentFilter = 'all';
 
-  const state = () => ({ todos, currentFilter, todoList, statsText, clearCompletedBtn });
-  const render = (editingId) => _render(state(), editingId);
+  const state = () => ({
+    todos,
+    currentFilter,
+    todoList,
+    statsText,
+    clearCompletedBtn,
+  });
+  const renderTodo = (editingId) => render(state(), editingId);
 
   const addTodo = () => {
     const text = todoInput.value.trim();
@@ -34,11 +40,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     todoInput.value = '';
     saveTodos(todos);
-    render();
+    renderTodo();
     todoInput.focus();
   };
 
   addBtn.addEventListener('click', addTodo);
 
-  render();
+  todos = loadTodos();
+  renderTodo();
 });
