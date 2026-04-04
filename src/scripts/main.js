@@ -36,12 +36,12 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   const renderTodo = (editingId) => render(state(), editingId);
 
-  const ctx = {
+  const todoStore = {
     get todos() {
       return todos;
     },
-    set todos(v) {
-      todos = v;
+    set todos(newTodos) {
+      todos = newTodos;
     },
     todoInput,
     saveTodos,
@@ -49,10 +49,10 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // Event listeners
-  addBtn.addEventListener('click', () => addTodo(ctx));
+  addBtn.addEventListener('click', () => addTodo(todoStore));
 
   todoInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') addTodo(ctx);
+    if (e.key === 'Enter') addTodo(todoStore);
   });
 
   filterBtns.forEach((btn) => {
@@ -64,31 +64,31 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  clearCompletedBtn.addEventListener('click', () => clearCompleted(ctx));
+  clearCompletedBtn.addEventListener('click', () => clearCompleted(todoStore));
 
   todoList.addEventListener('change', (e) => {
     const id = e.target.dataset.toggle;
-    if (id) toggleTodo(ctx, id);
+    if (id) toggleTodo(todoStore, id);
   });
 
   todoList.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-edit]');
-    if (btn) return startEdit(ctx, btn.dataset.edit);
+    if (btn) return startEdit(todoStore, btn.dataset.edit);
 
     const delBtn = e.target.closest('[data-delete]');
-    if (delBtn) return removeTodo(ctx, delBtn.dataset.delete);
+    if (delBtn) return removeTodo(todoStore, delBtn.dataset.delete);
   });
 
   todoList.addEventListener('dblclick', (e) => {
     const span = e.target.closest('[data-dblclick-edit]');
-    if (span) startEdit(ctx, span.dataset.dblclickEdit);
+    if (span) startEdit(todoStore, span.dataset.dblclickEdit);
   });
 
   todoList.addEventListener(
     'blur',
     (e) => {
       const id = e.target.dataset.saveEdit;
-      if (id) saveEdit(ctx, id, e.target.value);
+      if (id) saveEdit(todoStore, id, e.target.value);
     },
     true,
   );
@@ -96,7 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
   todoList.addEventListener('keydown', (e) => {
     const id = e.target.dataset.saveEdit;
     if (!id) return;
-    if (e.key === 'Enter') saveEdit(ctx, id, e.target.value);
+    if (e.key === 'Enter') saveEdit(todoStore, id, e.target.value);
     if (e.key === 'Escape') renderTodo();
   });
 
