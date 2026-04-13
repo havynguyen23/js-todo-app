@@ -1,5 +1,6 @@
 // Utils
 import { generateId } from './data';
+import { trackEvent } from './analytics';
 
 export const getFilteredTodos = (todos, currentFilter) => {
   switch (currentFilter) {
@@ -27,6 +28,7 @@ export const addTodo = (todoStore) => {
   todoStore.saveTodos(todoStore.todos);
   todoStore.renderTodo();
   todoStore.todoInput.focus();
+  trackEvent('add_todo');
 };
 
 export const toggleTodo = (todoStore, id) => {
@@ -35,6 +37,7 @@ export const toggleTodo = (todoStore, id) => {
     todo.completed = !todo.completed;
     todoStore.saveTodos(todoStore.todos);
     todoStore.renderTodo();
+    trackEvent('toggle_todo', { completed: todo.completed });
   }
 };
 
@@ -47,10 +50,14 @@ export const removeTodo = (todoStore, id) => {
       todoStore.saveTodos(todoStore.todos);
       todoStore.renderTodo();
     });
+    trackEvent('remove_todo');
   }
 };
 
-export const startEdit = (todoStore, id) => todoStore.renderTodo(id);
+export const startEdit = (todoStore, id) => {
+  todoStore.renderTodo(id);
+  trackEvent('start_edit_todo');
+};
 
 export const saveEdit = (todoStore, id, newText) => {
   const text = newText.trim();
@@ -60,12 +67,15 @@ export const saveEdit = (todoStore, id, newText) => {
   if (todo) {
     todo.text = text;
     todoStore.saveTodos(todoStore.todos);
+    trackEvent('save_edit_todo');
   }
   todoStore.renderTodo();
 };
 
 export const clearCompleted = (todoStore) => {
+  const count = todoStore.todos.filter((t) => t.completed).length;
   todoStore.todos = todoStore.todos.filter((t) => !t.completed);
   todoStore.saveTodos(todoStore.todos);
   todoStore.renderTodo();
+  trackEvent('clear_completed', { count });
 };

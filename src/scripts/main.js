@@ -15,6 +15,7 @@ import {
   saveEdit,
   clearCompleted,
 } from './utils/actions';
+import { trackEvent } from './utils/analytics';
 
 document.addEventListener('DOMContentLoaded', () => {
   const todoInput = getElementById('todoInput');
@@ -61,6 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.classList.add('active');
       currentFilter = btn.dataset.filter;
       renderTodo();
+      trackEvent('filter_todos', { filter: currentFilter });
     });
   });
 
